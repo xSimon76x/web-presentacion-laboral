@@ -34,8 +34,8 @@ describe('contenido', () => {
     })
   })
 
-  it('9 conocimientos con logo', () => {
-    expect(conocimientos).toHaveLength(9)
+  it('12 conocimientos con logo', () => {
+    expect(conocimientos).toHaveLength(12)
     conocimientos.forEach((c) => expect(c.logo).toBeTruthy())
   })
 

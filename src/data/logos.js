@@ -11,6 +11,7 @@ import vue from '@/assets/logo.png'
 import typescript from '@/assets/img/herramientas/typescript.svg'
 import django from '@/assets/img/herramientas/django.svg'
 import postgresql from '@/assets/img/herramientas/postgresql.svg'
+import sqlserver from '@/assets/img/herramientas/sqlserver.svg'
 import vuetify from '@/assets/img/logo/vuetify2.0.png'
 
-export const logos = { html, js, flask, mongodb, github, bootstrap, bulma, phaser, react, vue, vuetify, typescript, django, postgresql }
+export const logos = { html, js, flask, mongodb, github, bootstrap, bulma, phaser, react, vue, vuetify, typescript, django, postgresql, sqlserver }
