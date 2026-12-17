@@ -4,6 +4,8 @@ import Hero from '@/components/sections/Hero.vue'
 import SobreMi from '@/components/sections/SobreMi.vue'
 import Conocimientos from '@/components/sections/Conocimientos.vue'
 import Historia from '@/components/sections/Historia.vue'
+import Proyectos from '@/components/sections/Proyectos.vue'
+import Intereses from '@/components/sections/Intereses.vue'
 </script>
 
 <template>
@@ -13,6 +15,8 @@ import Historia from '@/components/sections/Historia.vue'
     <SobreMi />
     <Conocimientos />
     <Historia />
+    <Proyectos />
+    <Intereses />
     <!-- secciones -->
   </main>
   <!-- footer -->
