@@ -15,6 +15,7 @@
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@mdi/js": "^7.4.47",
+    "d3-force": "^3.0.1",
     "vue": "^3.5.47"
   },
   "devDependencies": {

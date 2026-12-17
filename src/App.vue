@@ -1,38 +1,27 @@
 <script setup>
-import { onMounted } from 'vue'
-import NavBar from '@/components/sections/NavBar.vue'
-import Hero from '@/components/sections/Hero.vue'
-import SobreMi from '@/components/sections/SobreMi.vue'
-import Conocimientos from '@/components/sections/Conocimientos.vue'
-import Historia from '@/components/sections/Historia.vue'
-import Proyectos from '@/components/sections/Proyectos.vue'
-import Intereses from '@/components/sections/Intereses.vue'
-import Contacto from '@/components/sections/Contacto.vue'
-import SiteFooter from '@/components/sections/SiteFooter.vue'
-
-// Con un hash en la URL, esperar a las fuentes (cambian el alto) y recién entonces ir a la sección
-onMounted(() => {
-  if (!location.hash) return
-  document.fonts.ready.then(() => {
-    try {
-      document.querySelector(location.hash)?.scrollIntoView()
-    } catch {
-      /* selector inválido: se ignora */
-    }
-  })
-})
+import AuroraBackground from '@/components/ui/AuroraBackground.vue'
 </script>
 
 <template>
-  <NavBar />
-  <main>
-    <Hero />
-    <SobreMi />
-    <Conocimientos />
-    <Historia />
-    <Proyectos />
-    <Intereses />
-    <Contacto />
-  </main>
-  <SiteFooter />
+  <div class="fondo" aria-hidden="true"><AuroraBackground /></div>
+  <main class="app app--red"></main>
 </template>
+
+<style scoped>
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+.app--red {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+</style>

@@ -70,7 +70,7 @@ describe('contenido', () => {
   it('contacto y footer', () => {
     expect(contacto.emailjs.serviceId).toBe('service_7t3unqt')
     expect(contacto.mapaUrl).toMatch(/^https:\/\/www\.google\.com\/maps\/embed/)
-    expect(footer.tecnologiasUsadas).toEqual(['Vue 3', 'Vite'])
+    expect(footer.tecnologiasUsadas).toEqual(['Vue 3', 'Vite', 'd3-force'])
     expect(footer.copyright).toBe('Todos los derechos reservados ©2022')
   })
 })

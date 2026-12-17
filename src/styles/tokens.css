@@ -14,4 +14,10 @@
   --font-body: 'Inter', system-ui, sans-serif;
   --nav-h: 68px;
   --container: 1120px;
+  --bar-h: 60px;
+  --c-seccion: #a78bfa;
+  --c-proyecto: #22d3ee;
+  --c-hito: #fbbf24;
+  --c-tecnologia: #f472b6;
+  --c-interes: #34d399;
 }
