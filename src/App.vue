@@ -93,7 +93,7 @@ onBeforeUnmount(() => {
   </BarraSuperior>
 
   <main v-if="vista === 'red'" class="app app--red">
-    <IntroCentro />
+    <IntroCentro :class="{ 'intro--oculta': nodoSeleccionado }" />
     <RedNodos
       ref="red"
       :grafo="grafo"
@@ -131,6 +131,13 @@ onBeforeUnmount(() => {
   position: fixed;
   inset: 0;
   overflow: hidden;
+}
+
+/* En pantallas angostas la hoja inferior deja poco espacio: el texto de bienvenida se oculta para que se vea el nodo */
+@media (max-width: 899px) {
+  .intro--oculta {
+    visibility: hidden;
+  }
 }
 
 @media (max-width: 520px) {

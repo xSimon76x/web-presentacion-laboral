@@ -45,10 +45,11 @@ watch(
   () => props.seleccion,
   (id) => {
     if (!id) return
-    nextTick(() => {
+    // Se espera a que la física acomode los nodos recién aparecidos antes de mover la vista.
+    setTimeout(() => {
       const p = posiciones.value.get(id)
-      if (p) centrarEn(p.x, p.y)
-    })
+      if (p && props.seleccion === id) centrarEn(p.x, p.y)
+    }, 450)
   },
 )
 
@@ -78,7 +79,11 @@ function onNodoUp(e) {
   if (!arrastre || e.pointerId !== arrastre.pointerId) return
   if (arrastre.movido) {
     arrastrarFin(arrastre.id)
+    // El click que el navegador emite justo después del arrastre no debe abrir el nodo.
     suprimirClick = true
+    setTimeout(() => {
+      suprimirClick = false
+    }, 0)
   }
   arrastre = null
 }
