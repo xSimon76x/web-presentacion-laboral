@@ -20,7 +20,7 @@ describe('contenido', () => {
   it('perfil completo', () => {
     expect(perfil.nombreCompleto).toBe('Simon Iván Bustamante Venegas')
     expect(perfil.correo).toBe('simonbustamante21@gmail.com')
-    expect(perfil.frase).toEqual(['Soy Simón,', 'diseño y desarrollo software.'])
+    expect(perfil.frase).toEqual(['Soy Simón,', 'desarrollador Full Stack.'])
     expect(perfil.frase[0]).toContain(perfil.nombreDestacado)
     expect(perfil.presentacion.length).toBeGreaterThan(200)
     expect(perfil.foto).toBeTruthy()

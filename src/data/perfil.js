@@ -6,9 +6,9 @@ export const perfil = {
   correo: 'simonbustamante21@gmail.com',
   foto,
   saludo: '¡Hola a todos!',
-  frase: ['Soy Simón,', 'diseño y desarrollo software.'],
+  frase: ['Soy Simón,', 'desarrollador Full Stack.'],
   nombreDestacado: 'Simón',
-  rol: 'Ingeniero en Informática · Desarrollador Full Stack en Asicom SA',
+  rol: 'Ingeniero en Informática · Asicom SA',
   tecnologiasFlotantes: ['Vue', 'React JS', 'Flask', 'MongoDB'],
   presentacion:
     'Desde que finalice con mi carrera en ingeniería en informatica, y estableciéndome en una empresa, para dar comienzo al mundo laboral, mi principal objetivo es conocer nuevas y actuales tecnologías ocupadas en el mercado, tanto así, que me permita desarrollarme, para crecer en el área profesional y personal, manteniendo mi motivación y rapidez por aprender cualquier tecnología y metodología, aportando mi apoyo y siempre dispuesto a ayudar.',
