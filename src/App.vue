@@ -80,7 +80,7 @@ function pulsarDock(id) {
 function terminarArranque() {
   arrancando.value = false
   sessionStorage.setItem(CLAVE_ARRANQUE, '1')
-  if (!estado.value.ventanas.length) abrirApp('sobre-mi')
+  if (!estado.value.ventanas.length && !movil.value) abrirApp('sobre-mi')
 }
 
 function leerHash() {
@@ -118,7 +118,8 @@ onMounted(() => {
   observador = new ResizeObserver(medirArea)
   if (zonaVentanas.value) observador.observe(zonaVentanas.value)
   medirArea()
-  if (vista.value === 'escritorio' && !arrancando.value) abrirApp('sobre-mi')
+  // En el celular se muestra primero la pantalla de inicio con los íconos.
+  if (vista.value === 'escritorio' && !arrancando.value && !movil.value) abrirApp('sobre-mi')
 })
 
 onBeforeUnmount(() => {
