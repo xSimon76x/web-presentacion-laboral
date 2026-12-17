@@ -7,6 +7,7 @@ import PanelProyecto from './paneles/PanelProyecto.vue'
 import PanelHito from './paneles/PanelHito.vue'
 import PanelTecnologia from './paneles/PanelTecnologia.vue'
 import PanelInteres from './paneles/PanelInteres.vue'
+import PanelContacto from './paneles/PanelContacto.vue'
 
 const props = defineProps({
   nodo: { type: Object, required: true },
@@ -24,6 +25,7 @@ const POR_TIPO = {
 const componente = computed(() => {
   const { tipo, id } = props.nodo
   if (tipo === 'centro' || id === 'seccion:sobre-mi') return PanelPerfil
+  if (id === 'seccion:contacto') return PanelContacto
   return POR_TIPO[tipo] ?? null
 })
 
