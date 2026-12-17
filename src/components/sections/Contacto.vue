@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, nextTick, computed } from 'vue'
 import emailjs from '@emailjs/browser'
 import { mdiSend, mdiMapMarker, mdiCheckCircle, mdiAlertCircle } from '@mdi/js'
 import SectionTitle from '@/components/ui/SectionTitle.vue'
@@ -23,9 +23,24 @@ const lista = [
   { id: 'subject', tipo: 'text', autocomplete: 'off' },
 ]
 
+const ordenCampos = ['from_email', 'from_name', 'subject', 'message']
+
+const estadoTexto = computed(() => {
+  if (estado.value === 'ok') return contacto.mensajes.ok
+  if (estado.value === 'error') return contacto.mensajes.error
+  return ''
+})
+
 async function enviar() {
+  if (estado.value === 'enviando') return
+  estado.value = 'idle'
   errores.value = validarContacto(campos)
-  if (Object.keys(errores.value).length) return
+  const primero = ordenCampos.find((id) => errores.value[id])
+  if (primero) {
+    await nextTick()
+    document.getElementById(primero)?.focus()
+    return
+  }
   estado.value = 'enviando'
   try {
     await emailjs.send(
@@ -76,11 +91,14 @@ async function enviar() {
           </div>
 
           <div class="form__pie">
-            <p v-if="estado === 'ok'" class="form__estado form__estado--ok" role="status">
-              <IconSvg :path="mdiCheckCircle" :size="18" /> {{ contacto.mensajes.ok }}
-            </p>
-            <p v-else-if="estado === 'error'" class="form__estado form__estado--error" role="alert">
-              <IconSvg :path="mdiAlertCircle" :size="18" /> {{ contacto.mensajes.error }}
+            <p
+              :class="['form__estado', estado === 'ok' && 'form__estado--ok', estado === 'error' && 'form__estado--error']"
+              role="status"
+              aria-live="polite"
+            >
+              <template v-if="estadoTexto">
+                <IconSvg :path="estado === 'ok' ? mdiCheckCircle : mdiAlertCircle" :size="18" /> {{ estadoTexto }}
+              </template>
             </p>
             <AppButton type="submit" :disabled="estado === 'enviando'">
               {{ estado === 'enviando' ? 'Enviando…' : 'Enviar' }}

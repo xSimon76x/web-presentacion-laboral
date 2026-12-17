@@ -43,9 +43,11 @@ useReveal(root, { stagger: 120 })
   transition: transform 0.3s, border-color 0.3s;
 }
 
-.interes:hover {
-  transform: translateY(-6px);
-  border-color: rgba(139, 92, 246, 0.5);
+@media (hover: hover) {
+  .interes:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.5);
+  }
 }
 
 .interes__icono {
@@ -60,8 +62,10 @@ useReveal(root, { stagger: 120 })
   transition: transform 0.4s;
 }
 
-.interes:hover .interes__icono {
-  transform: rotate(-8deg) scale(1.1);
+@media (hover: hover) {
+  .interes:hover .interes__icono {
+    transform: rotate(-8deg) scale(1.1);
+  }
 }
 
 .interes__titulo {

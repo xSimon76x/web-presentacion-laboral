@@ -69,12 +69,12 @@ onBeforeUnmount(() => {
 }
 
 .btn--primary {
-  background: var(--grad);
+  background: linear-gradient(135deg, #6d28d9, #0e7490);
   color: #fff;
 }
 
 .btn--primary:hover {
-  box-shadow: 0 0 32px rgba(139, 92, 246, 0.65);
+  box-shadow: 0 0 32px rgba(109, 40, 217, 0.65);
 }
 
 .btn--secondary {

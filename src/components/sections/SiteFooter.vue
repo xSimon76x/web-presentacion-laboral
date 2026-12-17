@@ -86,6 +86,13 @@ import IconSvg from '@/components/ui/IconSvg.vue'
   font-size: 0.9rem;
   color: var(--text-muted);
   text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 600px) {
+  .footer__texto {
+    text-align: left;
+  }
 }
 
 .footer__chips {

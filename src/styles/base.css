@@ -60,12 +60,16 @@ button, input, textarea {
   background: rgba(139, 92, 246, 0.45);
 }
 
-body::-webkit-scrollbar {
+html {
+  scrollbar-color: var(--violet) var(--bg);
+}
+
+html::-webkit-scrollbar {
   width: 8px;
   background: var(--bg);
 }
 
-body::-webkit-scrollbar-thumb {
+html::-webkit-scrollbar-thumb {
   border-radius: 12px;
   background: linear-gradient(var(--violet), var(--cyan));
 }

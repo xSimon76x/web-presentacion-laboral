@@ -101,11 +101,13 @@ useReveal(root)
   transition: transform 0.2s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.sobre__red:hover {
-  transform: translateY(-3px);
-  background: var(--grad);
-  border-color: transparent;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+@media (hover: hover) {
+  .sobre__red:hover {
+    transform: translateY(-3px);
+    background: var(--grad);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+  }
 }
 
 .sobre__texto {
@@ -113,6 +115,13 @@ useReveal(root)
   line-height: 1.85;
   color: var(--text-muted);
   text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 600px) {
+  .sobre__texto {
+    text-align: left;
+  }
 }
 
 @media (max-width: 900px) {

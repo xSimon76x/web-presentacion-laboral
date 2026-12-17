@@ -13,6 +13,16 @@ const timeline = ref(null)
 const progreso = ref(0)
 useReveal(root, { stagger: 120 })
 
+let pendiente = 0
+
+function programar() {
+  if (pendiente) return
+  pendiente = requestAnimationFrame(() => {
+    pendiente = 0
+    actualizar()
+  })
+}
+
 function actualizar() {
   const el = timeline.value
   if (!el) return
@@ -27,12 +37,13 @@ onMounted(() => {
     return
   }
   actualizar()
-  window.addEventListener('scroll', actualizar, { passive: true })
+  window.addEventListener('scroll', programar, { passive: true })
   window.addEventListener('resize', actualizar)
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', actualizar)
+  cancelAnimationFrame(pendiente)
+  window.removeEventListener('scroll', programar)
   window.removeEventListener('resize', actualizar)
 })
 </script>
@@ -202,6 +213,13 @@ onBeforeUnmount(() => {
   font-size: 0.95rem;
   color: var(--text-muted);
   text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 600px) {
+  .hito__desc {
+    text-align: left;
+  }
 }
 
 .hito__link {

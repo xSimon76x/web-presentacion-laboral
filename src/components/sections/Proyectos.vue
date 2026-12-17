@@ -36,10 +36,16 @@ useReveal(root, { stagger: 110 })
                 <p v-if="p.accion.tipo === 'confidencial'" class="proyecto__aviso">
                   <IconSvg :path="mdiLock" :size="16" /> {{ avisoConfidencial }}
                 </p>
-                <AppButton v-else-if="p.accion.tipo === 'repositorio'" :href="p.accion.url" variant="secondary" external>
+                <AppButton
+                  v-else-if="p.accion.tipo === 'repositorio'"
+                  :href="p.accion.url"
+                  variant="secondary"
+                  external
+                  :aria-label="`Repositorio de ${p.titulo}`"
+                >
                   <IconSvg :path="mdiGithub" :size="18" /> Repositorio
                 </AppButton>
-                <AppButton v-else :href="p.accion.url" external>
+                <AppButton v-else :href="p.accion.url" external :aria-label="`Visitar sitio de ${p.titulo}`">
                   Visitar sitio <IconSvg :path="mdiOpenInNew" :size="16" />
                 </AppButton>
               </div>
@@ -84,8 +90,10 @@ useReveal(root, { stagger: 110 })
   transition: transform 0.6s ease;
 }
 
-.proyecto:hover .proyecto__media > img {
-  transform: scale(1.06);
+@media (hover: hover) {
+  .proyecto:hover .proyecto__media > img {
+    transform: scale(1.06);
+  }
 }
 
 .proyecto__media::after {
@@ -137,6 +145,13 @@ useReveal(root, { stagger: 110 })
   font-size: 0.95rem;
   color: var(--text-muted);
   text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 600px) {
+  .proyecto__desc {
+    text-align: left;
+  }
 }
 
 .proyecto__aviso {

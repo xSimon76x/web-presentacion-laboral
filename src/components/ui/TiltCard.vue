@@ -38,11 +38,13 @@ useTilt(el, { max: 10 })
   opacity: 0;
   transition: opacity 0.3s;
   animation: spin-border 4s linear infinite;
+  animation-play-state: paused;
 }
 
 .tilt:hover .tilt__border,
 .tilt:focus-within .tilt__border {
   opacity: 1;
+  animation-play-state: running;
 }
 
 .tilt__inner {

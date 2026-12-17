@@ -2,6 +2,10 @@
 
 Portafolio personal de Simón Bustamante, hecho con Vue 3 + Vite.
 
+## Requisitos
+
+Node.js 20.19 o superior.
+
 ## Comandos
 
 ```
@@ -25,6 +29,8 @@ Todos los textos, enlaces e imágenes están en `src/data/`:
 | `intereses.js` | Intereses |
 | `contacto.js` | EmailJS, mapa y textos del formulario |
 | `footer.js` | Situación actual y copyright |
+| `navegacion.js` | Enlaces del menú de navegación |
+| `logos.js` | Logos de tecnologías reutilizados en varias secciones |
 
 ## Publicación
 

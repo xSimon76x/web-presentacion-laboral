@@ -65,13 +65,15 @@ useReveal(root, { stagger: 70 })
   object-fit: contain;
 }
 
-.tec:hover {
-  transform: translateY(-6px);
-  border-color: rgba(34, 211, 238, 0.5);
-  box-shadow: 0 14px 34px rgba(34, 211, 238, 0.15);
-}
+@media (hover: hover) {
+  .tec:hover {
+    transform: translateY(-6px);
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow: 0 14px 34px rgba(34, 211, 238, 0.15);
+  }
 
-.tec:hover .tec__logo {
-  transform: scale(1.08);
+  .tec:hover .tec__logo {
+    transform: scale(1.08);
+  }
 }
 </style>

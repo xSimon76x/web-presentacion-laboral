@@ -7,6 +7,7 @@ let ctx
 let raf = 0
 let stars = []
 let resizeObserver
+let visibilidad
 
 function resize() {
   const c = canvas.value
@@ -36,6 +37,15 @@ function loop(t) {
   raf = requestAnimationFrame(loop)
 }
 
+function iniciar() {
+  if (!raf) raf = requestAnimationFrame(loop)
+}
+
+function detener() {
+  cancelAnimationFrame(raf)
+  raf = 0
+}
+
 onMounted(() => {
   ctx = canvas.value.getContext('2d')
   stars = Array.from({ length: 110 }, () => ({
@@ -53,11 +63,16 @@ onMounted(() => {
   })
   resizeObserver.observe(canvas.value)
   if (reduced) draw(0)
-  else raf = requestAnimationFrame(loop)
+  else if ('IntersectionObserver' in window) {
+    // Solo animar mientras el canvas está en pantalla
+    visibilidad = new IntersectionObserver(([e]) => (e.isIntersecting ? iniciar() : detener()))
+    visibilidad.observe(canvas.value)
+  } else iniciar()
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(raf)
+  detener()
+  visibilidad?.disconnect()
   resizeObserver?.disconnect()
 })
 </script>

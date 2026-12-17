@@ -5,6 +5,7 @@ export function useActiveSection(ids) {
   let observer
 
   onMounted(() => {
+    if (!('IntersectionObserver' in window)) return
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
