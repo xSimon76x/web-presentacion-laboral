@@ -62,7 +62,7 @@ export const historia = [
   },
   {
     id: 4,
-    titulo: 'Desarrollador Jr',
+    titulo: 'Desarrollador Full Stack',
     sub: 'Asicom SA',
     fecha: 'Abr 2022 - Presente',
     imagen: imgAsicom,
@@ -74,7 +74,7 @@ export const historia = [
   {
     id: 6,
     titulo: 'FinnFlow – Itaú',
-    sub: 'Asicom SA · Desarrollador full stack',
+    sub: 'Asicom SA · Desarrollador Full Stack',
     fecha: '2022',
     imagen: imgFinnflow,
     logo: logoAsicom,
