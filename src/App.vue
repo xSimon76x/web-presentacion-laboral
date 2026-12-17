@@ -3,6 +3,7 @@ import NavBar from '@/components/sections/NavBar.vue'
 import Hero from '@/components/sections/Hero.vue'
 import SobreMi from '@/components/sections/SobreMi.vue'
 import Conocimientos from '@/components/sections/Conocimientos.vue'
+import Historia from '@/components/sections/Historia.vue'
 </script>
 
 <template>
@@ -11,6 +12,7 @@ import Conocimientos from '@/components/sections/Conocimientos.vue'
     <Hero />
     <SobreMi />
     <Conocimientos />
+    <Historia />
     <!-- secciones -->
   </main>
   <!-- footer -->
