@@ -7,6 +7,7 @@ import Historia from '@/components/sections/Historia.vue'
 import Proyectos from '@/components/sections/Proyectos.vue'
 import Intereses from '@/components/sections/Intereses.vue'
 import Contacto from '@/components/sections/Contacto.vue'
+import SiteFooter from '@/components/sections/SiteFooter.vue'
 </script>
 
 <template>
@@ -20,5 +21,5 @@ import Contacto from '@/components/sections/Contacto.vue'
     <Intereses />
     <Contacto />
   </main>
-  <!-- footer -->
+  <SiteFooter />
 </template>
