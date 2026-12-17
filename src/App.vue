@@ -1,14 +1,23 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import AuroraBackground from '@/components/ui/AuroraBackground.vue'
 import RedNodos from '@/components/red/RedNodos.vue'
 import BarraSuperior from '@/components/red/BarraSuperior.vue'
 import IntroCentro from '@/components/red/IntroCentro.vue'
+import PanelDetalle from '@/components/red/PanelDetalle.vue'
 import { grafo } from '@/grafo/datos'
 import { alActivar, alEscape } from '@/grafo/estado'
 
 const estado = ref({ expandida: null, seleccion: null })
 const red = ref(null)
+
+const nodoSeleccionado = computed(() => (estado.value.seleccion ? grafo.porId.get(estado.value.seleccion) : null))
+
+function cerrarPanel() {
+  const id = estado.value.seleccion
+  estado.value = alEscape(estado.value)
+  if (id) red.value?.enfocar(id)
+}
 
 function activar(id) {
   estado.value = alActivar(grafo, estado.value, id)
@@ -20,7 +29,9 @@ function irAlInicio() {
 }
 
 function teclaGlobal(e) {
-  if (e.key === 'Escape') estado.value = alEscape(estado.value)
+  if (e.key !== 'Escape') return
+  if (estado.value.seleccion) cerrarPanel()
+  else estado.value = alEscape(estado.value)
 }
 
 onMounted(() => window.addEventListener('keydown', teclaGlobal))
@@ -37,6 +48,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclaGlobal))
       :grafo="grafo"
       :expandida="estado.expandida"
       :seleccion="estado.seleccion"
+      @activar="activar"
+    />
+    <PanelDetalle
+      v-if="nodoSeleccionado"
+      :nodo="nodoSeleccionado"
+      :grafo="grafo"
+      @cerrar="cerrarPanel"
       @activar="activar"
     />
   </main>
