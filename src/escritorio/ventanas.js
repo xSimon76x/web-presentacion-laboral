@@ -79,7 +79,21 @@ export function redimensionar(estado, id, ancho, alto, area) {
   const v = estado.ventanas.find((w) => w.id === id)
   if (!v) return estado
   return cambiar(estado, id, {
-    ancho: Math.round(limitar(ancho, TAM_MIN.ancho, Math.max(TAM_MIN.ancho, area.ancho - v.x))),
+    ancho: Math.round(limitar(ancho, TAM_MIN.ancho, Math.max(TAM_MIN.ancho, area.ancho - Math.max(0, v.x)))),
     alto: Math.round(limitar(alto, TAM_MIN.alto, Math.max(TAM_MIN.alto, area.alto - v.y))),
   })
+}
+
+// Cuando el área se achica (ventana del navegador o rotación), cada ventana vuelve a caber entera.
+export function ajustarAlArea(estado, area) {
+  return {
+    ...estado,
+    ventanas: estado.ventanas.map((v) => {
+      const ancho = Math.min(v.ancho, area.ancho)
+      const alto = Math.min(v.alto, area.alto)
+      const x = limitar(v.x, 0, Math.max(0, area.ancho - ancho))
+      const y = limitar(v.y, 0, Math.max(0, area.alto - alto))
+      return ancho === v.ancho && alto === v.alto && x === v.x && y === v.y ? v : { ...v, ancho, alto, x, y }
+    }),
+  }
 }

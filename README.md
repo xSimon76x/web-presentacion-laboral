@@ -1,6 +1,6 @@
-# Portafolio — Simón Bustamante (versión "Red de nodos")
+# Portafolio — Simón Bustamante (versión "Escritorio")
 
-Portafolio personal presentado como un **grafo de conocimiento interactivo**: Simón al centro, las secciones como nodos que se despliegan en proyectos, hitos, tecnologías e intereses, y un panel con el detalle de cada uno. Incluye una **Vista lista** (`#lista`) para leer todo de corrido.
+Portafolio personal presentado como un **escritorio tipo sistema operativo** de vidrio: pantalla de arranque, barra de menú con reloj, íconos, dock y una ventana por sección (Sobre mí, Conocimientos, Mi historia, Proyectos, Intereses y Contacto). En el celular se comporta como la pantalla de inicio de un teléfono. Incluye una **Vista simple** (`#lista`) para leer todo de corrido.
 
 ## Requisitos
 
@@ -21,19 +21,20 @@ Portafolio personal presentado como un **grafo de conocimiento interactivo**: Si
 | Ruta | Contenido |
 |---|---|
 | `src/data/` | Todo el contenido (perfil, conocimientos, historia, proyectos, intereses, contacto, footer, navegación, logos) |
-| `src/grafo/` | `construirGrafo` (datos → nodos y enlaces), reglas de estado, medidas, simulación `d3-force` y pan/zoom |
-| `src/components/red/` | Red SVG, nodos, barra, introducción, panel de detalle, vista lista |
-| `src/components/red/paneles/` | Contenido de cada tipo de panel |
+| `src/grafo/` | `construirGrafo`: organiza el contenido (perfil, proyectos, hitos, tecnologías, intereses) para los paneles |
+| `src/escritorio/` | Lógica de las ventanas (abrir, enfocar, minimizar, maximizar, mover, redimensionar) y registro de apps |
+| `src/components/escritorio/` | Arranque, barra de menú, íconos, dock, ventana y el contenido de cada app |
+| `src/components/contenido/` | Paneles de contenido reutilizados y la vista simple |
 | `src/components/ui/` | Botón, ícono y fondo animado |
-| `tests/` | Pruebas de datos, grafo, estado, medidas y utilidades |
+| `tests/` | Pruebas de datos, grafo, ventanas, apps y utilidades |
 
 ## Cómo se usa
 
-- Clic en una sección para desplegarla; clic de nuevo o **Esc** para plegarla.
-- Clic en un elemento para abrir su panel; **Esc** o ✕ lo cierra.
-- Arrastra nodos, arrastra el fondo para moverte y usa la rueda (o pellizca) para hacer zoom. "Recentrar" vuelve a la vista inicial.
-- Con teclado: **Tab** recorre los nodos, **Enter** los abre.
-- Al abrir un proyecto se iluminan sus tecnologías; al abrir una tecnología, los proyectos donde se usó.
+- Doble clic en un ícono del escritorio (o **Enter**) o un clic en el dock abre la app.
+- Las ventanas se arrastran por su barra de título, cambian de tamaño desde la esquina inferior derecha y tienen botones para cerrar, minimizar y maximizar (doble clic en la barra también maximiza).
+- **Esc** cierra la ventana activa. Clic en una app abierta del dock la minimiza.
+- La pantalla de arranque se salta con un clic o una tecla y solo aparece una vez por visita.
+- En el celular, un toque abre la app a pantalla completa y "Volver" regresa al inicio.
 
 ## Contacto
 

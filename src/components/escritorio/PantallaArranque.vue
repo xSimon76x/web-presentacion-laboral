@@ -9,7 +9,9 @@ let intervalo
 let espera
 let terminado = false
 
-function terminar() {
+function terminar(e) {
+  // La tecla que salta el arranque no debe llegar a otros atajos (por ejemplo, Esc cerraría la ventana inicial).
+  if (e?.key === 'Escape') e.preventDefault()
   if (terminado) return
   terminado = true
   clearInterval(intervalo)
@@ -22,7 +24,7 @@ onMounted(() => {
     progreso.value = Math.min(100, progreso.value + 5)
     if (progreso.value === 100) {
       clearInterval(intervalo)
-      espera = setTimeout(terminar, 300)
+      espera = setTimeout(() => terminar(), 300)
     }
   }, 90)
   window.addEventListener('keydown', terminar)
@@ -36,7 +38,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="arranque" role="status" aria-label="Iniciando el escritorio. Presiona cualquier tecla para saltar." @click="terminar">
+  <div class="arranque" aria-live="polite" @click="terminar">
     <p class="arranque__logo">SB<span>.</span></p>
     <div class="arranque__barra" aria-hidden="true">
       <div class="arranque__progreso" :style="{ width: `${progreso}%` }"></div>
@@ -44,7 +46,8 @@ onBeforeUnmount(() => {
     <ul class="arranque__lineas" aria-hidden="true">
       <li v-for="(linea, i) in LINEAS" v-show="progreso >= i * 40" :key="linea">{{ linea }}</li>
     </ul>
-    <p class="arranque__saltar">Haz clic o presiona una tecla para saltar</p>
+    <p class="sr-only">Iniciando el escritorio. Presiona cualquier tecla para saltar.</p>
+    <p class="arranque__saltar" aria-hidden="true">Haz clic o presiona una tecla para saltar</p>
   </div>
 </template>
 

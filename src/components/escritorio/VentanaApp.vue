@@ -8,6 +8,7 @@ const props = defineProps({
   app: { type: Object, required: true },
   activa: { type: Boolean, default: false },
   movil: { type: Boolean, default: false },
+  autoFoco: { type: Boolean, default: true },
 })
 const emit = defineEmits(['enfocar', 'cerrar', 'minimizar', 'maximizar', 'mover', 'redimensionar'])
 
@@ -22,6 +23,7 @@ const estilo = computed(() => {
 
 // Al activarse, el foco pasa a la ventana (salvo que ya esté dentro de ella).
 function tomarFoco() {
+  if (!props.autoFoco) return
   nextTick(() => {
     if (raiz.value && !raiz.value.contains(document.activeElement)) raiz.value.focus({ preventScroll: true })
   })
@@ -56,6 +58,7 @@ function arrastrarTitulo(e) {
 
 function arrastrarEsquina(e) {
   if (e.button !== 0) return
+  emit('enfocar')
   const { ancho, alto } = props.ventana
   seguirPuntero(e, (dx, dy) => emit('redimensionar', ancho + dx, alto + dy))
 }
@@ -124,6 +127,11 @@ function dobleClicTitulo(e) {
   outline: none;
 }
 
+.ventana:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+
 .ventana--activa {
   border-color: rgba(167, 139, 250, 0.45);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.15);
@@ -160,6 +168,7 @@ function dobleClicTitulo(e) {
 }
 
 .semaforo {
+  position: relative;
   width: 13px;
   height: 13px;
   padding: 0;
@@ -182,6 +191,13 @@ function dobleClicTitulo(e) {
 .ventana--activa .semaforo--max,
 .ventana__semaforo:hover .semaforo--max {
   background: #28c840;
+}
+
+/* Área táctil de 24 px alrededor del punto de 13 px */
+.semaforo::after {
+  content: '';
+  position: absolute;
+  inset: -6px -3px;
 }
 
 .semaforo:focus-visible {

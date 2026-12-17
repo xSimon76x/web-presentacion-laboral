@@ -38,6 +38,8 @@ function alClic(id) {
   top: 1rem;
   left: 1rem;
   z-index: 1;
+  max-height: calc(100% - var(--dock-h) - 1rem);
+  overflow-y: auto;
   display: grid;
   grid-auto-flow: row;
   gap: 0.6rem;
@@ -92,6 +94,7 @@ function alClic(id) {
 @media (max-width: 767px) {
   .iconos {
     position: static;
+    max-height: none;
     grid-template-columns: repeat(3, 1fr);
     justify-items: center;
     gap: 1.4rem 0.5rem;

@@ -20,7 +20,7 @@ import AppContacto from '@/components/escritorio/apps/AppContacto.vue'
 import { grafo } from '@/grafo/datos'
 import { apps, appPorId } from '@/escritorio/apps'
 import {
-  crearEstado, abrir, cerrar, enfocar, minimizar, alternarMaximizar, mover, redimensionar, ventanaActiva,
+  crearEstado, abrir, cerrar, enfocar, minimizar, alternarMaximizar, mover, redimensionar, ventanaActiva, ajustarAlArea,
 } from '@/escritorio/ventanas'
 import { prefersReducedMotion } from '@/composables/useReducedMotion'
 import { useMedia } from '@/composables/useMedia'
@@ -46,10 +46,17 @@ const arrancando = ref(
 )
 
 const activa = computed(() => ventanaActiva(estado.value))
+// Tras cerrar o minimizar, el foco va al dock y la ventana que queda activa no lo toma.
+const autoFoco = ref(true)
 const abiertas = computed(() => estado.value.ventanas.map((v) => v.id))
 
 function abrirApp(id) {
-  estado.value = abrir(estado.value, appPorId.get(id), area.value)
+  let nuevo = abrir(estado.value, appPorId.get(id), area.value)
+  // En el celular solo hay una app a la vista: las demás se minimizan y "Volver" regresa al inicio.
+  if (movil.value) {
+    for (const v of nuevo.ventanas) if (v.id !== id) nuevo = minimizar(nuevo, v.id)
+  }
+  estado.value = nuevo
 }
 
 function enfocarVentana(id) {
@@ -59,7 +66,11 @@ function enfocarVentana(id) {
 // Al cerrar o minimizar, el foco vuelve al dock (o al ícono en el celular).
 function devolverFoco(id) {
   const selector = movil.value ? `[data-icono="${id}"]` : `[data-dock="${id}"]`
-  nextTick(() => document.querySelector(selector)?.focus())
+  autoFoco.value = false
+  nextTick(() => {
+    document.querySelector(selector)?.focus()
+    autoFoco.value = true
+  })
 }
 
 function cerrarApp(id) {
@@ -97,9 +108,17 @@ function volverAlEscritorio() {
   leerHash()
 }
 
+function abrirInicialSiVacio() {
+  if (vista.value === 'escritorio' && !arrancando.value && !movil.value && !estado.value.ventanas.length) {
+    abrirApp('sobre-mi')
+  }
+}
+
 function teclaGlobal(e) {
-  if (e.key !== 'Escape' || vista.value !== 'escritorio' || arrancando.value || !activa.value) return
+  if (e.key !== 'Escape' || e.defaultPrevented || e.isComposing) return
+  if (vista.value !== 'escritorio' || arrancando.value || !activa.value) return
   const t = e.target
+  if (t.isContentEditable || t.tagName === 'SELECT') return
   if ((t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && t.value) return
   cerrarApp(activa.value.id)
 }
@@ -109,6 +128,7 @@ function medirArea() {
   if (!zonaVentanas.value) return
   const r = zonaVentanas.value.getBoundingClientRect()
   area.value = { ancho: Math.round(r.width), alto: Math.round(r.height) }
+  if (!movil.value) estado.value = ajustarAlArea(estado.value, area.value)
 }
 
 onMounted(() => {
@@ -119,7 +139,7 @@ onMounted(() => {
   if (zonaVentanas.value) observador.observe(zonaVentanas.value)
   medirArea()
   // En el celular se muestra primero la pantalla de inicio con los íconos.
-  if (vista.value === 'escritorio' && !arrancando.value && !movil.value) abrirApp('sobre-mi')
+  abrirInicialSiVacio()
 })
 
 onBeforeUnmount(() => {
@@ -131,11 +151,13 @@ onBeforeUnmount(() => {
 
 // La zona de ventanas se vuelve a observar al regresar desde la vista simple.
 function registrarZona(el) {
+  if (el === zonaVentanas.value) return
   zonaVentanas.value = el
   if (el && observador) {
     observador.disconnect()
     observador.observe(el)
     medirArea()
+    abrirInicialSiVacio()
   }
 }
 </script>
@@ -146,8 +168,12 @@ function registrarZona(el) {
   <template v-if="vista === 'escritorio'">
     <PantallaArranque v-if="arrancando" @terminado="terminarArranque" />
     <h1 class="sr-only">Escritorio de {{ perfil.nombreCompleto }}</h1>
-    <BarraMenu :titulo-activo="activa ? appPorId.get(activa.id).titulo : ''" @vista-simple="irAVistaSimple" />
-    <main class="escritorio">
+    <BarraMenu
+      :inert="arrancando"
+      :titulo-activo="activa ? appPorId.get(activa.id).titulo : ''"
+      @vista-simple="irAVistaSimple"
+    />
+    <main class="escritorio" :inert="arrancando">
       <IconosEscritorio :apps="apps" :un-toque="movil" @abrir="abrirApp" />
       <div :ref="registrarZona" class="escritorio__ventanas">
         <VentanaApp
@@ -158,6 +184,7 @@ function registrarZona(el) {
           :app="appPorId.get(v.id)"
           :activa="activa?.id === v.id"
           :movil="movil"
+          :auto-foco="autoFoco"
           @enfocar="enfocarVentana(v.id)"
           @cerrar="cerrarApp(v.id)"
           @minimizar="minimizarApp(v.id)"
@@ -169,7 +196,7 @@ function registrarZona(el) {
         </VentanaApp>
       </div>
     </main>
-    <Dock :apps="apps" :abiertas="abiertas" @pulsar="pulsarDock" />
+    <Dock :inert="arrancando" :apps="apps" :abiertas="abiertas" @pulsar="pulsarDock" />
   </template>
 
   <template v-else>

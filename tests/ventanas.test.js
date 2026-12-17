@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   crearEstado, abrir, cerrar, enfocar, minimizar, alternarMaximizar, mover, redimensionar, ventanaActiva,
-  TAM_MIN, PASO_CASCADA,
+  ajustarAlArea, TAM_MIN, PASO_CASCADA,
 } from '@/escritorio/ventanas'
 
 const area = { ancho: 1200, alto: 700 }
@@ -97,5 +97,27 @@ describe('maximizar, mover y redimensionar', () => {
     expect(v(e, 'a')).toMatchObject({ ancho: TAM_MIN.ancho, alto: TAM_MIN.alto })
     e = redimensionar(e, 'a', 5000, 5000, area)
     expect(v(e, 'a')).toMatchObject({ ancho: 1200 - 236, alto: 700 - 86 })
+  })
+})
+
+describe('ajustarAlArea', () => {
+  it('reubica y achica las ventanas que quedan fuera cuando el área se reduce', () => {
+    let e = abrir(crearEstado(), app('a'), area)
+    e = mover(e, 'a', 900, 600, area)
+    const chica = { ancho: 700, alto: 500 }
+    e = ajustarAlArea(e, chica)
+    expect(v(e, 'a')).toMatchObject({ ancho: 600, alto: 400, x: 100, y: 100 })
+  })
+
+  it('no toca las ventanas que caben', () => {
+    const e = abrir(crearEstado(), app('a'), area)
+    expect(ajustarAlArea(e, area).ventanas[0]).toEqual(e.ventanas[0])
+  })
+
+  it('redimensionar no supera el área aunque la ventana asome por la izquierda', () => {
+    let e = abrir(crearEstado(), app('a'), area)
+    e = mover(e, 'a', -400, 0, area)
+    e = redimensionar(e, 'a', 5000, 400, area)
+    expect(v(e, 'a').ancho).toBe(1200)
   })
 })
