@@ -19,7 +19,9 @@ useReveal(root, { stagger: 70 })
       <ul class="tecs">
         <li v-for="tec in conocimientos" :key="tec.nombre" data-reveal>
           <GlassCard class="tec">
-            <img :src="tec.logo" :alt="`Logo de ${tec.nombre}`" loading="lazy" />
+            <span class="tec__logo">
+              <img :src="tec.logo" alt="" loading="lazy" />
+            </span>
             <span>{{ tec.nombre }}</span>
           </GlassCard>
         </li>
@@ -46,11 +48,21 @@ useReveal(root, { stagger: 70 })
   transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
-.tec img {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
+.tec__logo {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   transition: transform 0.3s;
+}
+
+.tec img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 .tec:hover {
@@ -59,7 +71,7 @@ useReveal(root, { stagger: 70 })
   box-shadow: 0 14px 34px rgba(34, 211, 238, 0.15);
 }
 
-.tec:hover img {
-  transform: scale(1.12);
+.tec:hover .tec__logo {
+  transform: scale(1.08);
 }
 </style>
