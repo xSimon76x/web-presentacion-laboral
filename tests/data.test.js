@@ -63,8 +63,8 @@ describe('contenido', () => {
     ])
   })
 
-  it('3 intereses', () => {
-    expect(intereses.map((i) => i.titulo)).toEqual(['Viajar', 'Podcast', 'Videojuegos'])
+  it('4 intereses', () => {
+    expect(intereses.map((i) => i.titulo)).toEqual(['Viajar', 'Podcast', 'Videojuegos', 'Gimnasio'])
   })
 
   it('contacto y footer', () => {

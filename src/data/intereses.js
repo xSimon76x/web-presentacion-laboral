@@ -1,4 +1,4 @@
-import { mdiAirplane, mdiMicrophone, mdiGamepadVariant } from '@mdi/js'
+import { mdiAirplane, mdiMicrophone, mdiGamepadVariant, mdiDumbbell } from '@mdi/js'
 
 export const intereses = [
   {
@@ -21,5 +21,12 @@ export const intereses = [
     icono: mdiGamepadVariant,
     descripcion:
       'Los videojuegos han sido un gran foco de entretención en mi vida, pasando por juegos competitivos, de historias u otros. Así bien, en un futuro me gustaría formar parte de algún proyecto dedicado a esto.',
+  },
+  {
+    id: 4,
+    titulo: 'Gimnasio',
+    icono: mdiDumbbell,
+    descripcion:
+      'Entrenar en el gimnasio es parte de mi rutina, me ayuda a despejar la mente después del trabajo y a mantener la disciplina y constancia, algo que también intento aplicar en mi día a día como desarrollador.',
   },
 ]
