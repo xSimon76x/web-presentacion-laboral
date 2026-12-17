@@ -16,6 +16,7 @@ describe('medidas', () => {
     const conLogo = medidasNodo({ tipo: 'tecnologia', etiqueta: 'Vue' })
     expect(conLogo.ancho - sinLogo.ancho).toBe(20)
     expect(conLogo.radio).toBeGreaterThanOrEqual(conLogo.alto)
+    expect(conLogo.radio).toBeGreaterThanOrEqual(conLogo.ancho / 2)
   })
 
   it('las secciones son más altas que los hijos', () => {

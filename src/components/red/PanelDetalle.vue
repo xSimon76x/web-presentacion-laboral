@@ -119,6 +119,7 @@ watch(() => props.nodo.id, enfocar)
     bottom: 0;
     width: 100%;
     height: 75vh;
+    height: 75dvh;
     border-radius: 20px 20px 0 0;
     animation-name: subir;
   }

@@ -18,7 +18,7 @@ const tamano = ref({ ancho: 1200, alto: 800 })
 const { posiciones, actualizar, arrastrarInicio, arrastrar, arrastrarFin, setCompacto } = useSimulacion({
   grafo: props.grafo,
 })
-const { transform, recentrar, aGrafo } = usePanZoom(svg, tamano)
+const { transform, recentrar, centrarEn, aGrafo, tocado } = usePanZoom(svg, tamano)
 
 const estado = computed(() => ({ expandida: props.expandida, seleccion: props.seleccion }))
 const visibles = computed(() => idsVisibles(props.grafo, estado.value))
@@ -35,13 +35,30 @@ const pos = (id) => posiciones.value.get(id)
 const atenuado = (id) => !!enFoco.value && !enFoco.value.has(id)
 const enlaceAtenuado = (e) => !!enFoco.value && !(enFoco.value.has(e.desde) && enFoco.value.has(e.hasta))
 
-watch(visibles, (v) => actualizar(v, props.seleccion))
+watch(visibles, (v, antes) => {
+  const igual = antes && v.size === antes.size && [...v].every((id) => antes.has(id))
+  if (!igual) actualizar(v, props.seleccion)
+})
+
+// Al seleccionar un nodo, la vista lo desplaza fuera del área que cubre el panel.
+watch(
+  () => props.seleccion,
+  (id) => {
+    if (!id) return
+    nextTick(() => {
+      const p = posiciones.value.get(id)
+      if (p) centrarEn(p.x, p.y)
+    })
+  },
+)
 
 // Arrastre de nodos: si el puntero casi no se movió, cuenta como clic.
 let arrastre = null
+let suprimirClick = false
 
 function onNodoDown(e, id) {
-  if (e.button !== 0) return
+  if (e.button !== 0 || arrastre) return
+  suprimirClick = false
   e.currentTarget.setPointerCapture(e.pointerId)
   arrastre = { id, x: e.clientX, y: e.clientY, movido: false, pointerId: e.pointerId }
 }
@@ -49,7 +66,7 @@ function onNodoDown(e, id) {
 function onNodoMove(e) {
   if (!arrastre || e.pointerId !== arrastre.pointerId) return
   if (!arrastre.movido) {
-    if (Math.hypot(e.clientX - arrastre.x, e.clientY - arrastre.y) < 5) return
+    if (Math.hypot(e.clientX - arrastre.x, e.clientY - arrastre.y) < (e.pointerType === 'touch' ? 10 : 5)) return
     arrastre.movido = true
     arrastrarInicio(arrastre.id)
   }
@@ -59,9 +76,25 @@ function onNodoMove(e) {
 
 function onNodoUp(e) {
   if (!arrastre || e.pointerId !== arrastre.pointerId) return
-  if (arrastre.movido) arrastrarFin(arrastre.id)
-  else emit('activar', arrastre.id)
+  if (arrastre.movido) {
+    arrastrarFin(arrastre.id)
+    suprimirClick = true
+  }
   arrastre = null
+}
+
+function onNodoCancel(e) {
+  if (!arrastre || e.pointerId !== arrastre.pointerId) return
+  if (arrastre.movido) arrastrarFin(arrastre.id)
+  arrastre = null
+}
+
+function onNodoClick(id) {
+  if (suprimirClick) {
+    suprimirClick = false
+    return
+  }
+  emit('activar', id)
 }
 
 function enfocar(id) {
@@ -69,11 +102,17 @@ function enfocar(id) {
 }
 
 let observador
+let compactoActual = null
 onMounted(() => {
   const medir = () => {
     const r = svg.value.getBoundingClientRect()
     tamano.value = { ancho: r.width, alto: r.height }
-    setCompacto(r.width < 700)
+    const compacto = r.width < 700
+    if (compacto !== compactoActual) {
+      compactoActual = compacto
+      setCompacto(compacto)
+    }
+    if (!tocado.value) recentrar()
   }
   medir()
   recentrar()
@@ -130,11 +169,11 @@ defineExpose({ recentrar, enfocar })
           :seleccionado="seleccion === n.id"
           :expandido="expandida === n.id"
           :expandible="n.tipo === 'seccion' && tieneHijos(grafo, n.id)"
-          @activar="emit('activar', n.id)"
+          @activar="onNodoClick(n.id)"
           @pointerdown="onNodoDown($event, n.id)"
           @pointermove="onNodoMove"
           @pointerup="onNodoUp"
-          @pointercancel="onNodoUp"
+          @pointercancel="onNodoCancel"
         />
       </g>
     </g>

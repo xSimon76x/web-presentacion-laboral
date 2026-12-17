@@ -12,5 +12,5 @@ export function medidasNodo(nodo) {
   const porCaracter = esSeccion ? 8.6 : 7.4
   const extra = nodo.tipo === 'tecnologia' ? 52 : 32
   const ancho = Math.round(etiquetaCorta(nodo.etiqueta).length * porCaracter + extra)
-  return { ancho, alto, radio: Math.max(alto, Math.round(ancho * 0.42)) }
+  return { ancho, alto, radio: Math.max(alto, Math.round(ancho / 2)) }
 }

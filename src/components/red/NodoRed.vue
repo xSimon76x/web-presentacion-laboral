@@ -49,6 +49,7 @@ function teclado(e) {
     tabindex="0"
     :aria-label="etiquetaAria"
     :aria-expanded="expandible ? String(expandido) : undefined"
+    @click="emit('activar')"
     @keydown="teclado"
   >
     <title>{{ nodo.etiqueta }}</title>
@@ -121,7 +122,13 @@ function teclado(e) {
   transition: stroke-width 0.2s, filter 0.2s;
 }
 
-.nodo:hover .nodo__forma,
+@media (hover: hover) {
+  .nodo:hover .nodo__forma {
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 14px var(--c));
+  }
+}
+
 .nodo--seleccionado .nodo__forma,
 .nodo--expandido .nodo__forma {
   stroke-width: 2.5;

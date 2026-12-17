@@ -10,7 +10,7 @@ import RedNodos from '@/components/red/RedNodos.vue'
 import PanelDetalle from '@/components/red/PanelDetalle.vue'
 import VistaLista from '@/components/red/VistaLista.vue'
 import { grafo } from '@/grafo/datos'
-import { alActivar, alEscape } from '@/grafo/estado'
+import { alActivar, alEscape, idsVisibles } from '@/grafo/estado'
 
 const estado = ref({ expandida: null, seleccion: null })
 const red = ref(null)
@@ -25,7 +25,12 @@ function activar(id) {
 function cerrarPanel() {
   const id = estado.value.seleccion
   estado.value = alEscape(estado.value)
-  if (id) red.value?.enfocar(id)
+  if (!id) return
+  if (idsVisibles(grafo, estado.value).has(id)) {
+    red.value?.enfocar(id)
+  } else {
+    red.value?.enfocar(grafo.porId.get(id)?.padre || estado.value.expandida || 'centro')
+  }
 }
 
 function irAlInicio() {
@@ -53,8 +58,15 @@ function alternarVista() {
 
 function teclaGlobal(e) {
   if (e.key !== 'Escape' || vista.value !== 'red') return
-  if (estado.value.seleccion) cerrarPanel()
-  else estado.value = alEscape(estado.value)
+  const t = e.target
+  if ((t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && t.value) return
+  if (estado.value.seleccion) {
+    cerrarPanel()
+  } else {
+    const seccion = estado.value.expandida
+    estado.value = alEscape(estado.value)
+    if (seccion) red.value?.enfocar(seccion)
+  }
 }
 
 onMounted(() => {
