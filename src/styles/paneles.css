@@ -163,3 +163,22 @@ button.pn-chip:hover {
 .pn-redes a:hover {
   border-color: var(--cyan);
 }
+
+.pn-atras {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pn-atras:hover,
+.pn-atras:focus-visible {
+  border-color: var(--cyan);
+}
