@@ -1,20 +1,5 @@
 <template>
-  <v-app>
-    <v-main>
-      <div id="app">
-        <!-- <div id="nav"><router-link to="/">Home</router-link></div> -->
-        <router-view />
-      </div>
-    </v-main>
-  </v-app>
+  <main class="container section">
+    <h1 class="shimmer">Rediseño Aurora</h1>
+  </main>
 </template>
-
-<script>
-export default {
-  name: "App",
-
-  data: () => ({
-    //
-  }),
-};
-</script>

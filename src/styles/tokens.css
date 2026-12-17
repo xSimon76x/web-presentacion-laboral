@@ -1,0 +1,17 @@
+:root {
+  --bg: #070a18;
+  --bg-alt: #0b1020;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --pink: #ec4899;
+  --text: #e8ecff;
+  --text-muted: #a5b0d6;
+  --grad: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --radius: 16px;
+  --font-title: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --nav-h: 68px;
+  --container: 1120px;
+}
