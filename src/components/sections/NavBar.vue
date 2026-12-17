@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { mdiMenu, mdiClose } from '@mdi/js'
 import IconSvg from '@/components/ui/IconSvg.vue'
 import { navegacion } from '@/data/navegacion'
@@ -7,17 +7,31 @@ import { useActiveSection } from '@/composables/useActiveSection'
 
 const abierto = ref(false)
 const scrolled = ref(false)
+const toggle = ref(null)
 const activa = useActiveSection(navegacion.map((n) => n.id))
 
 const onScroll = () => {
   scrolled.value = window.scrollY > 24
 }
 const onKey = (e) => {
-  if (e.key === 'Escape') abierto.value = false
+  if (e.key === 'Escape' && abierto.value) {
+    abierto.value = false
+    toggle.value?.focus()
+  }
 }
 const cerrar = () => {
   abierto.value = false
 }
+
+// Al abrir el menú móvil, el foco pasa al primer enlace del panel.
+watch(abierto, (val) => {
+  if (!val) return
+  nextTick(() => {
+    if (toggle.value && toggle.value.offsetParent !== null) {
+      document.querySelector('#nav-menu a')?.focus()
+    }
+  })
+})
 
 onMounted(() => {
   onScroll()
@@ -37,6 +51,7 @@ onBeforeUnmount(() => {
       <a href="#inicio" class="nav__logo" @click="cerrar">SB<span>.</span></a>
 
       <button
+        ref="toggle"
         class="nav__toggle"
         :aria-expanded="abierto"
         aria-controls="nav-menu"
@@ -52,7 +67,7 @@ onBeforeUnmount(() => {
           :key="item.id"
           :href="`#${item.id}`"
           :class="['nav__link', { 'nav__link--active': activa === item.id }]"
-          :aria-current="activa === item.id ? 'true' : undefined"
+          :aria-current="activa === item.id ? 'location' : undefined"
           @click="cerrar"
         >
           {{ item.titulo }}
@@ -182,12 +197,15 @@ onBeforeUnmount(() => {
     -webkit-backdrop-filter: blur(16px);
     border-left: 1px solid var(--glass-border);
     transform: translateX(100%);
-    transition: transform 0.35s ease;
+    visibility: hidden;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
     z-index: 1;
   }
 
   .nav__menu--open {
     transform: none;
+    visibility: visible;
+    transition: transform 0.35s ease, visibility 0s;
   }
 
   .nav__link {
