@@ -1,13 +1,14 @@
 <script setup>
 import { reactive, ref, nextTick, computed } from 'vue'
 import emailjs from '@emailjs/browser'
-import { mdiSend, mdiMapMarker, mdiCheckCircle, mdiAlertCircle } from '@mdi/js'
+import { mdiSend, mdiWhatsapp, mdiMapMarker, mdiCheckCircle, mdiAlertCircle } from '@mdi/js'
 import SectionTitle from '@/components/ui/SectionTitle.vue'
 import GlassCard from '@/components/ui/GlassCard.vue'
 import AppButton from '@/components/ui/AppButton.vue'
 import IconSvg from '@/components/ui/IconSvg.vue'
 import { contacto } from '@/data/contacto'
 import { validarContacto } from '@/utils/validarContacto'
+import { armarEnlaceWhatsapp } from '@/utils/whatsapp'
 import { useReveal } from '@/composables/useReveal'
 
 const root = ref(null)
@@ -22,6 +23,8 @@ const lista = [
   { id: 'from_name', tipo: 'text', autocomplete: 'name' },
   { id: 'subject', tipo: 'text', autocomplete: 'off' },
 ]
+
+const enlaceWhatsapp = computed(() => armarEnlaceWhatsapp(contacto.whatsapp, campos))
 
 const ordenCampos = ['from_email', 'from_name', 'subject', 'message']
 
@@ -100,6 +103,15 @@ async function enviar() {
                 <IconSvg :path="estado === 'ok' ? mdiCheckCircle : mdiAlertCircle" :size="18" /> {{ estadoTexto }}
               </template>
             </p>
+            <AppButton
+              :href="enlaceWhatsapp"
+              variant="secondary"
+              external
+              class="btn-whatsapp"
+              aria-label="Escríbeme por WhatsApp (se abre en una pestaña nueva)"
+            >
+              <IconSvg :path="mdiWhatsapp" :size="18" /> WhatsApp
+            </AppButton>
             <AppButton type="submit" :disabled="estado === 'enviando'">
               {{ estado === 'enviando' ? 'Enviando…' : 'Enviar' }}
               <IconSvg v-if="estado !== 'enviando'" :path="mdiSend" :size="18" />
@@ -190,6 +202,11 @@ async function enviar() {
   gap: 0.4rem;
   font-size: 0.9rem;
   margin-right: auto;
+}
+
+:deep(.btn-whatsapp:hover) {
+  border-color: #25d366;
+  color: #25d366;
 }
 
 .form__estado--ok {
