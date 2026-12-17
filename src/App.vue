@@ -1,17 +1,26 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { mdiFormatListBulleted, mdiGraphOutline } from '@mdi/js'
 import AuroraBackground from '@/components/ui/AuroraBackground.vue'
-import RedNodos from '@/components/red/RedNodos.vue'
+import AppButton from '@/components/ui/AppButton.vue'
+import IconSvg from '@/components/ui/IconSvg.vue'
 import BarraSuperior from '@/components/red/BarraSuperior.vue'
 import IntroCentro from '@/components/red/IntroCentro.vue'
+import RedNodos from '@/components/red/RedNodos.vue'
 import PanelDetalle from '@/components/red/PanelDetalle.vue'
+import VistaLista from '@/components/red/VistaLista.vue'
 import { grafo } from '@/grafo/datos'
 import { alActivar, alEscape } from '@/grafo/estado'
 
 const estado = ref({ expandida: null, seleccion: null })
 const red = ref(null)
+const vista = ref(location.hash === '#lista' ? 'lista' : 'red')
 
 const nodoSeleccionado = computed(() => (estado.value.seleccion ? grafo.porId.get(estado.value.seleccion) : null))
+
+function activar(id) {
+  estado.value = alActivar(grafo, estado.value, id)
+}
 
 function cerrarPanel() {
   const id = estado.value.seleccion
@@ -19,29 +28,59 @@ function cerrarPanel() {
   if (id) red.value?.enfocar(id)
 }
 
-function activar(id) {
-  estado.value = alActivar(grafo, estado.value, id)
-}
-
 function irAlInicio() {
   estado.value = { expandida: null, seleccion: null }
-  red.value?.recentrar()
+  if (vista.value === 'lista') alternarVista()
+  else red.value?.recentrar()
+}
+
+function leerHash() {
+  vista.value = location.hash === '#lista' ? 'lista' : 'red'
+  if (vista.value === 'lista') {
+    estado.value = { expandida: null, seleccion: null }
+    window.scrollTo(0, 0)
+  }
+}
+
+function alternarVista() {
+  if (vista.value === 'red') {
+    location.hash = 'lista'
+  } else {
+    history.pushState(null, '', location.pathname + location.search)
+    leerHash()
+  }
 }
 
 function teclaGlobal(e) {
-  if (e.key !== 'Escape') return
+  if (e.key !== 'Escape' || vista.value !== 'red') return
   if (estado.value.seleccion) cerrarPanel()
   else estado.value = alEscape(estado.value)
 }
 
-onMounted(() => window.addEventListener('keydown', teclaGlobal))
-onBeforeUnmount(() => window.removeEventListener('keydown', teclaGlobal))
+onMounted(() => {
+  window.addEventListener('keydown', teclaGlobal)
+  window.addEventListener('hashchange', leerHash)
+  window.addEventListener('popstate', leerHash)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', teclaGlobal)
+  window.removeEventListener('hashchange', leerHash)
+  window.removeEventListener('popstate', leerHash)
+})
 </script>
 
 <template>
   <div class="fondo" aria-hidden="true"><AuroraBackground /></div>
-  <BarraSuperior @inicio="irAlInicio" @recentrar="red?.recentrar()" />
-  <main class="app app--red">
+
+  <BarraSuperior :mostrar-recentrar="vista === 'red'" @inicio="irAlInicio" @recentrar="red?.recentrar()">
+    <AppButton variant="secondary" @click="alternarVista">
+      <IconSvg :path="vista === 'red' ? mdiFormatListBulleted : mdiGraphOutline" :size="18" />
+      <span class="barra__txt">{{ vista === 'red' ? 'Vista lista' : 'Volver a la red' }}</span>
+    </AppButton>
+  </BarraSuperior>
+
+  <main v-if="vista === 'red'" class="app app--red">
     <IntroCentro />
     <RedNodos
       ref="red"
@@ -57,6 +96,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclaGlobal))
       @cerrar="cerrarPanel"
       @activar="activar"
     />
+  </main>
+
+  <main v-else class="app">
+    <VistaLista :grafo="grafo" />
   </main>
 </template>
 
@@ -76,5 +119,15 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclaGlobal))
   position: fixed;
   inset: 0;
   overflow: hidden;
+}
+
+@media (max-width: 520px) {
+  .barra__txt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
 }
 </style>
