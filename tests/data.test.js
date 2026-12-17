@@ -39,27 +39,27 @@ describe('contenido', () => {
     conocimientos.forEach((c) => expect(c.logo).toBeTruthy())
   })
 
-  it('6 hitos con imagen y descripción', () => {
-    expect(historia).toHaveLength(6)
+  it('7 hitos con imagen y descripción', () => {
+    expect(historia).toHaveLength(7)
     historia.forEach((h) => {
       expect(h.imagen).toBeTruthy()
       expect(h.descripcion.length).toBeGreaterThan(50)
       if (h.enlace) expect(esUrl(h.enlace.url)).toBe(true)
     })
-    expect(historia.filter((h) => h.enlace)).toHaveLength(2)
+    expect(historia.filter((h) => h.enlace)).toHaveLength(3)
   })
 
-  it('5 proyectos con acción coherente', () => {
+  it('6 proyectos con acción coherente', () => {
     expect(proyectosIntro).toBeTruthy()
     expect(avisoConfidencial).toBeTruthy()
-    expect(proyectos).toHaveLength(5)
+    expect(proyectos).toHaveLength(6)
     proyectos.forEach((p) => {
       expect(p.tecnologias.length).toBeGreaterThan(0)
       if (p.accion.tipo === 'confidencial') expect(p.accion.url).toBeUndefined()
       else expect(esUrl(p.accion.url)).toBe(true)
     })
     expect(proyectos.map((p) => p.accion.tipo)).toEqual([
-      'confidencial', 'sitio', 'sitio', 'repositorio', 'sitio',
+      'confidencial', 'confidencial', 'sitio', 'sitio', 'repositorio', 'sitio',
     ])
   })
 

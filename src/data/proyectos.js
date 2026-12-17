@@ -3,6 +3,7 @@ import imgXentric from '@/assets/img/fondProyect/xentric1.png'
 import imgRick from '@/assets/img/fondProyect/rickandmorty.png'
 import imgJuego from '@/assets/img/fondProyect/JuegoBasico.png'
 import imgClima from '@/assets/img/fondProyect/web-clima.png'
+import imgFinnflow from '@/assets/img/fondProyect/finnflow.svg'
 import imgPokemon from '@/assets/img/fondProyect/pokemon.png'
 
 export const proyectosIntro =
@@ -12,6 +13,20 @@ export const avisoConfidencial =
   'Por razones de confidencialidad no es posible navegar en la plataforma web libremente'
 
 export const proyectos = [
+  {
+    id: 6,
+    titulo: 'FinnFlow – Itaú',
+    imagen: imgFinnflow,
+    descripcion:
+      'Desarrollador full stack en la implementación de FinnFlow para el banco Itaú, plataforma low code de Asicom que gestiona el flujo completo de los créditos hipotecarios: desde la evaluación comercial y la originación, hasta la tasación, la escrituración, el desembolso y el alzamiento. Permite configurar etapas, eventos y formularios de cada flujo, y controlar los tiempos de cada solicitud para evitar atascos.',
+    tecnologias: [
+      { nombre: 'React JS', logo: logos.react },
+      { nombre: 'TypeScript', logo: logos.typescript },
+      { nombre: 'Django', logo: logos.django },
+      { nombre: 'PostgreSQL', logo: logos.postgresql },
+    ],
+    accion: { tipo: 'confidencial' },
+  },
   {
     id: 1,
     titulo: 'Analítica CX',
