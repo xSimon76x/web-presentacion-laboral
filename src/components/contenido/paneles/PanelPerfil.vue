@@ -1,5 +1,5 @@
 <script setup>
-import { mdiEmail } from '@mdi/js'
+import { mdiEmail, mdiMapMarker } from '@mdi/js'
 import IconSvg from '@/components/ui/IconSvg.vue'
 import PiePortafolio from './PiePortafolio.vue'
 import { perfil, redes } from '@/data/perfil'
@@ -28,6 +28,7 @@ defineEmits(['activar'])
     <a class="perfil__correo" :href="`mailto:${perfil.correo}`">
       <IconSvg :path="mdiEmail" :size="18" /> {{ perfil.correo }}
     </a>
+    <p class="perfil__ubicacion"><IconSvg :path="mdiMapMarker" :size="18" /> {{ perfil.ubicacion }}</p>
     <ul class="pn-redes">
       <li v-for="red in redes" :key="red.nombre">
         <a :href="red.url" target="_blank" rel="noopener noreferrer">
@@ -53,6 +54,14 @@ defineEmits(['activar'])
   object-fit: cover;
   border: 3px solid transparent;
   background: linear-gradient(#0c0920, #0c0920) padding-box, linear-gradient(135deg, #8b5cf6, #22d3ee) border-box;
+}
+
+.perfil__ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
 }
 
 .perfil__correo {

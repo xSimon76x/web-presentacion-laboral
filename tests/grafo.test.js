@@ -20,7 +20,7 @@ describe('construirGrafo con los datos reales', () => {
   it('tiene la cantidad esperada de nodos por tipo', () => {
     expect(porTipo('centro')).toHaveLength(1)
     expect(porTipo('seccion').map((n) => n.etiqueta)).toEqual([
-      'Sobre mí', 'Conocimientos', 'Mi historia', 'Proyectos', 'Intereses', 'Contacto',
+      'Sobre mí', 'Conocimientos', 'Mi historia', 'Proyectos', 'Intereses',
     ])
     expect(porTipo('proyecto')).toHaveLength(6)
     expect(porTipo('hito')).toHaveLength(7)
@@ -70,8 +70,9 @@ describe('construirGrafo con los datos reales', () => {
     }
   })
 
-  it('Sobre mí y Contacto no tienen hijos', () => {
-    expect(grafo.nodos.some((n) => n.padre === 'seccion:sobre-mi' || n.padre === 'seccion:contacto')).toBe(false)
+  it('Sobre mí no tiene hijos y ya no hay sección Contacto', () => {
+    expect(grafo.nodos.some((n) => n.padre === 'seccion:sobre-mi')).toBe(false)
+    expect(grafo.porId.has('seccion:contacto')).toBe(false)
   })
 })
 

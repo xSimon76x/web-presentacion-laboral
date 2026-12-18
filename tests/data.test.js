@@ -5,15 +5,14 @@ import { conocimientos } from '@/data/conocimientos'
 import { historia } from '@/data/historia'
 import { proyectos, proyectosIntro, avisoConfidencial } from '@/data/proyectos'
 import { intereses } from '@/data/intereses'
-import { contacto } from '@/data/contacto'
 import { footer } from '@/data/footer'
 
 const esUrl = (u) => /^(https:\/\/|mailto:)/.test(u)
 
 describe('contenido', () => {
-  it('menú con las 7 secciones en orden', () => {
+  it('menú con las 6 secciones en orden', () => {
     expect(navegacion.map((n) => n.id)).toEqual([
-      'inicio', 'sobre-mi', 'conocimientos', 'historia', 'proyectos', 'intereses', 'contacto',
+      'inicio', 'sobre-mi', 'conocimientos', 'historia', 'proyectos', 'intereses',
     ])
   })
 
@@ -67,8 +66,8 @@ describe('contenido', () => {
     expect(intereses.map((i) => i.titulo)).toEqual(['Viajar', 'Podcast', 'Videojuegos', 'Gimnasio'])
   })
 
-  it('contacto y footer', () => {
-    expect(contacto.emailjs.serviceId).toBe('service_7t3unqt')
+  it('ubicación y footer', () => {
+    expect(perfil.ubicacion).toBe('Buin, Región Metropolitana')
     expect(footer.tecnologiasUsadas).toEqual(['Vue 3', 'Vite'])
     expect(footer.copyright).toBe('Todos los derechos reservados ©2022')
   })

@@ -4,6 +4,7 @@ import foto from '@/assets/img/logo/imgPerfil.png'
 export const perfil = {
   nombreCompleto: 'Simon Iván Bustamante Venegas',
   correo: 'simonbustamante21@gmail.com',
+  ubicacion: 'Buin, Región Metropolitana',
   foto,
   saludo: '¡Hola a todos!',
   frase: ['Soy Simón,', 'desarrollador Full Stack.'],
