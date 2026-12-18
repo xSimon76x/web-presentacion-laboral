@@ -38,7 +38,7 @@ Portafolio personal presentado como un **escritorio tipo sistema operativo** de 
 
 ## Contacto
 
-No hay formulario: Sobre mí muestra el correo, LinkedIn, GitHub, el teléfono (WhatsApp) y la ubicación.
+No hay formulario: Sobre mí muestra el correo, LinkedIn, GitHub, WhatsApp (con un mensaje ya escrito) y la ubicación.
 
 ## Publicación
 

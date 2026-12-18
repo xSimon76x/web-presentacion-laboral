@@ -26,7 +26,8 @@ describe('contenido', () => {
   })
 
   it('3 redes con enlaces válidos', () => {
-    expect(redes.map((r) => r.nombre)).toEqual(['Linkedin', 'GitHub', 'Telefono'])
+    expect(redes.map((r) => r.nombre)).toEqual(['Linkedin', 'GitHub', 'WhatsApp'])
+    expect(new URL(redes[2].url).searchParams.get('text')).toBe('Hola Simón, vi tu portafolio y me gustaría contactarte.')
     redes.forEach((r) => {
       expect(esUrl(r.url)).toBe(true)
       expect(r.icono).toMatch(/^M/)
