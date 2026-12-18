@@ -120,16 +120,7 @@ async function enviar() {
       </div>
     </form>
 
-    <div class="mapa">
-      <iframe
-        :src="contacto.mapaUrl"
-        :title="`Mapa de ${contacto.ubicacion}`"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
-      <p class="mapa__pie"><IconSvg :path="mdiMapMarker" :size="18" /> {{ contacto.ubicacion }}</p>
-    </div>
+    <p class="ubicacion"><IconSvg :path="mdiMapMarker" :size="18" /> {{ contacto.ubicacion }}</p>
   </div>
 </template>
 
@@ -206,25 +197,10 @@ async function enviar() {
   color: #25d366;
 }
 
-.mapa {
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--glass-border);
-}
-
-.mapa iframe {
-  display: block;
-  width: 100%;
-  height: 200px;
-  border: 0;
-  filter: invert(0.92) hue-rotate(180deg) brightness(0.95) contrast(0.9);
-}
-
-.mapa__pie {
+.ubicacion {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 0.9rem;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
