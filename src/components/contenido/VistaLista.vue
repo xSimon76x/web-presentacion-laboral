@@ -4,7 +4,6 @@ import PanelPerfil from './paneles/PanelPerfil.vue'
 import PanelProyecto from './paneles/PanelProyecto.vue'
 import PanelHito from './paneles/PanelHito.vue'
 import PanelInteres from './paneles/PanelInteres.vue'
-import PanelContacto from './paneles/PanelContacto.vue'
 import PiePortafolio from './paneles/PiePortafolio.vue'
 import { navegacion } from '@/data/navegacion'
 import { perfil } from '@/data/perfil'
@@ -21,7 +20,6 @@ const hitos = computed(() => porTipo('hito'))
 const proyectos = computed(() => porTipo('proyecto'))
 const intereses = computed(() => porTipo('interes'))
 const centro = computed(() => props.grafo.porId.get('centro'))
-const nodoContacto = computed(() => props.grafo.porId.get('seccion:contacto'))
 </script>
 
 <template>
@@ -72,20 +70,6 @@ const nodoContacto = computed(() => props.grafo.porId.get('seccion:contacto'))
           <PanelInteres :nodo="i" :grafo="grafo" :nivel="3" :titulo-id="idLista(i)" :interactivo="false" />
         </li>
       </ul>
-    </section>
-
-    <section class="lista__seccion" aria-labelledby="lista-h-contacto">
-      <h2 id="lista-h-contacto" class="lista__h2">{{ titulo('contacto') }}</h2>
-      <div class="lista__item lista__contacto">
-        <PanelContacto
-          :nodo="nodoContacto"
-          :grafo="grafo"
-          :nivel="3"
-          titulo-id="lista-contacto"
-          :interactivo="false"
-          :con-titulo="false"
-        />
-      </div>
     </section>
 
     <footer class="lista__pie">
@@ -156,10 +140,6 @@ const nodoContacto = computed(() => props.grafo.porId.get('seccion:contacto'))
 .lista__item--hito { --c: var(--c-hito); }
 .lista__item--proyecto { --c: var(--c-proyecto); }
 .lista__item--interes { --c: var(--c-interes); }
-
-.lista__contacto {
-  max-width: 640px;
-}
 
 .lista__pie {
   margin-top: 1rem;

@@ -16,7 +16,6 @@ import AppConocimientos from '@/components/escritorio/apps/AppConocimientos.vue'
 import AppHistoria from '@/components/escritorio/apps/AppHistoria.vue'
 import AppProyectos from '@/components/escritorio/apps/AppProyectos.vue'
 import AppIntereses from '@/components/escritorio/apps/AppIntereses.vue'
-import AppContacto from '@/components/escritorio/apps/AppContacto.vue'
 import { grafo } from '@/grafo/datos'
 import { apps, appPorId } from '@/escritorio/apps'
 import {
@@ -32,7 +31,6 @@ const CONTENIDO = {
   historia: AppHistoria,
   proyectos: AppProyectos,
   intereses: AppIntereses,
-  contacto: AppContacto,
 }
 const CLAVE_ARRANQUE = 'escritorio-arranque-visto'
 

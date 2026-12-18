@@ -1,6 +1,6 @@
 # Portafolio — Simón Bustamante (versión "Escritorio")
 
-Portafolio personal presentado como un **escritorio tipo sistema operativo** de vidrio: pantalla de arranque, barra de menú con reloj, íconos, dock y una ventana por sección (Sobre mí, Conocimientos, Mi historia, Proyectos, Intereses y Contacto). En el celular se comporta como la pantalla de inicio de un teléfono. Incluye una **Vista simple** (`#lista`) para leer todo de corrido.
+Portafolio personal presentado como un **escritorio tipo sistema operativo** de vidrio: pantalla de arranque, barra de menú con reloj, íconos, dock y una ventana por sección (Sobre mí, Conocimientos, Mi historia, Proyectos e Intereses; los datos de contacto están en Sobre mí). En el celular se comporta como la pantalla de inicio de un teléfono. Incluye una **Vista simple** (`#lista`) para leer todo de corrido.
 
 ## Requisitos
 
@@ -20,7 +20,7 @@ Portafolio personal presentado como un **escritorio tipo sistema operativo** de 
 
 | Ruta | Contenido |
 |---|---|
-| `src/data/` | Todo el contenido (perfil, conocimientos, historia, proyectos, intereses, contacto, footer, navegación, logos) |
+| `src/data/` | Todo el contenido (perfil, conocimientos, historia, proyectos, intereses, footer, navegación, logos) |
 | `src/grafo/` | `construirGrafo`: organiza el contenido (perfil, proyectos, hitos, tecnologías, intereses) para los paneles |
 | `src/escritorio/` | Lógica de las ventanas (abrir, enfocar, minimizar, maximizar, mover, redimensionar) y registro de apps |
 | `src/components/escritorio/` | Arranque, barra de menú, íconos, dock, ventana y el contenido de cada app |
@@ -38,7 +38,7 @@ Portafolio personal presentado como un **escritorio tipo sistema operativo** de 
 
 ## Contacto
 
-El formulario usa EmailJS y un botón de WhatsApp. Si EmailJS responde "Invalid grant", hay que reconectar la cuenta de Gmail en el panel de EmailJS (Email Services).
+No hay formulario: Sobre mí muestra el correo, LinkedIn, GitHub, WhatsApp (con un mensaje ya escrito) y la ubicación.
 
 ## Publicación
 
