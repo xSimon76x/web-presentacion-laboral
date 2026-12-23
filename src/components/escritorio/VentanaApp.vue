@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch, onMounted, nextTick } from 'vue'
-import { mdiArrowLeft } from '@mdi/js'
+import { mdiArrowLeft, mdiWindowMinimize, mdiWindowMaximize, mdiWindowRestore, mdiWindowClose } from '@mdi/js'
 import IconSvg from '@/components/ui/IconSvg.vue'
 
 const props = defineProps({
@@ -82,20 +82,28 @@ function dobleClicTitulo(e) {
       <button v-if="movil" type="button" class="ventana__volver" @click="emit('cerrar')">
         <IconSvg :path="mdiArrowLeft" :size="18" /> Volver
       </button>
-      <div v-else class="ventana__semaforo">
-        <button type="button" class="semaforo semaforo--cerrar" :aria-label="`Cerrar ${app.titulo}`" @click="emit('cerrar')"></button>
-        <button type="button" class="semaforo semaforo--min" :aria-label="`Minimizar ${app.titulo}`" @click="emit('minimizar')"></button>
-        <button
-          type="button"
-          class="semaforo semaforo--max"
-          :aria-label="ventana.maximizada ? `Restaurar ${app.titulo}` : `Maximizar ${app.titulo}`"
-          @click="emit('maximizar')"
-        ></button>
-      </div>
       <h2 :id="tituloId" class="ventana__nombre">
         <span class="ventana__icono" :style="{ '--c': app.color }"><IconSvg :path="app.icono" :size="13" /></span>
         {{ app.titulo }}
       </h2>
+      <!-- Controles como en Windows: a la derecha, en orden minimizar, maximizar y cerrar -->
+      <div v-if="!movil" class="ventana__controles">
+        <button type="button" class="control" :aria-label="`Minimizar ${app.titulo}`" title="Minimizar" @click="emit('minimizar')">
+          <IconSvg :path="mdiWindowMinimize" :size="16" />
+        </button>
+        <button
+          type="button"
+          class="control"
+          :aria-label="ventana.maximizada ? `Restaurar ${app.titulo}` : `Maximizar ${app.titulo}`"
+          :title="ventana.maximizada ? 'Restaurar' : 'Maximizar'"
+          @click="emit('maximizar')"
+        >
+          <IconSvg :path="ventana.maximizada ? mdiWindowRestore : mdiWindowMaximize" :size="16" />
+        </button>
+        <button type="button" class="control control--cerrar" :aria-label="`Cerrar ${app.titulo}`" title="Cerrar" @click="emit('cerrar')">
+          <IconSvg :path="mdiWindowClose" :size="16" />
+        </button>
+      </div>
     </header>
     <div class="ventana__cuerpo">
       <slot />
@@ -148,70 +156,55 @@ function dobleClicTitulo(e) {
   height: 40px;
   display: flex;
   align-items: center;
-  padding: 0 0.85rem;
+  padding-left: 0.85rem;
   background: rgba(255, 255, 255, 0.04);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  cursor: grab;
+  cursor: default;
   user-select: none;
   touch-action: none;
 }
 
-.ventana--max .ventana__titulo {
-  cursor: default;
-}
-
-.ventana__semaforo {
-  position: relative;
-  z-index: 1;
+.ventana__controles {
+  align-self: stretch;
   display: flex;
-  gap: 0.45rem;
+  margin-left: auto;
 }
 
-.semaforo {
-  position: relative;
-  width: 13px;
-  height: 13px;
+.control {
+  width: 46px;
+  display: grid;
+  place-items: center;
   padding: 0;
-  border-radius: 50%;
   border: 0;
-  cursor: pointer;
-  background: rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+  transition: background 0.12s, color 0.12s;
 }
 
-.ventana--activa .semaforo--cerrar,
-.ventana__semaforo:hover .semaforo--cerrar {
-  background: #ff5f57;
+.ventana--activa .control {
+  color: var(--text);
 }
 
-.ventana--activa .semaforo--min,
-.ventana__semaforo:hover .semaforo--min {
-  background: #febc2e;
+.control:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
 }
 
-.ventana--activa .semaforo--max,
-.ventana__semaforo:hover .semaforo--max {
-  background: #28c840;
+.ventana .control--cerrar:hover {
+  background: #c42b1c;
+  color: #fff;
 }
 
-/* Área táctil de 24 px alrededor del punto de 13 px */
-.semaforo::after {
-  content: '';
-  position: absolute;
-  inset: -6px -3px;
-}
-
-.semaforo:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+.control:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
 }
 
 .ventana__nombre {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   font: 600 0.85rem var(--font-body);
   color: var(--text-muted);
   pointer-events: none;
@@ -273,8 +266,13 @@ function dobleClicTitulo(e) {
 }
 
 .ventana--movil .ventana__titulo {
-  cursor: default;
   height: 48px;
+}
+
+.ventana--movil .ventana__nombre {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
 }
 
 @keyframes abrir {

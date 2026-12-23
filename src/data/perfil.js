@@ -7,7 +7,7 @@ export const perfil = {
   ubicacion: 'Buin, Región Metropolitana',
   foto,
   saludo: '¡Hola a todos!',
-  frase: ['Soy Simón,', 'desarrollador Full Stack.'],
+  frase: ['Soy Simón,', 'Desarrollador Full Stack.'],
   nombreDestacado: 'Simón',
   rol: 'Ingeniero en Informática · Asicom SA',
   tecnologiasFlotantes: ['Vue', 'React JS', 'Flask', 'MongoDB'],

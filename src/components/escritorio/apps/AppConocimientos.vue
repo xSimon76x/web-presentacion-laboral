@@ -1,8 +1,10 @@
 <script setup>
+import BloqueClaude from '@/components/contenido/BloqueClaude.vue'
 import { conocimientos } from '@/data/conocimientos'
 </script>
 
 <template>
+  <BloqueClaude class="destacado" titulo-id="app-conocimientos-claude" />
   <ul class="tec" aria-label="Tecnologías que conozco">
     <li v-for="t in conocimientos" :key="t.nombre" class="tec__item">
       <span class="tec__logo"><img :src="t.logo" alt="" /></span>
@@ -12,6 +14,10 @@ import { conocimientos } from '@/data/conocimientos'
 </template>
 
 <style scoped>
+.destacado {
+  margin-bottom: 1.25rem;
+}
+
 .tec {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));

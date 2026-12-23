@@ -109,6 +109,11 @@ describe('ajustarAlArea', () => {
     expect(v(e, 'a')).toMatchObject({ ancho: 600, alto: 400, x: 100, y: 100 })
   })
 
+  it('ignora un área sin tamaño (zona oculta al pasar a la vista simple)', () => {
+    const e = abrir(crearEstado(), app('a'), area)
+    expect(ajustarAlArea(e, { ancho: 0, alto: 0 })).toBe(e)
+  })
+
   it('no toca las ventanas que caben', () => {
     const e = abrir(crearEstado(), app('a'), area)
     expect(ajustarAlArea(e, area).ventanas[0]).toEqual(e.ventanas[0])

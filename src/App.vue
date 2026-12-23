@@ -125,6 +125,8 @@ let observador
 function medirArea() {
   if (!zonaVentanas.value) return
   const r = zonaVentanas.value.getBoundingClientRect()
+  // Al salir a la vista simple la zona se desmonta y mide 0: no sirve como área.
+  if (!r.width || !r.height) return
   area.value = { ancho: Math.round(r.width), alto: Math.round(r.height) }
   if (!movil.value) estado.value = ajustarAlArea(estado.value, area.value)
 }
