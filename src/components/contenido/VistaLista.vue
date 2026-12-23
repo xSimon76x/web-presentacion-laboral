@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import BloqueClaude from './BloqueClaude.vue'
 import PanelPerfil from './paneles/PanelPerfil.vue'
 import PanelProyecto from './paneles/PanelProyecto.vue'
 import PanelHito from './paneles/PanelHito.vue'
@@ -37,6 +38,7 @@ const centro = computed(() => props.grafo.porId.get('centro'))
 
     <section class="lista__seccion" aria-labelledby="lista-h-conocimientos">
       <h2 id="lista-h-conocimientos" class="lista__h2">{{ titulo('conocimientos') }}</h2>
+      <BloqueClaude titulo-id="lista-claude" />
       <ul class="lista__tec">
         <li v-for="t in tecnologias" :key="t.id" class="pn-chip">
           <img :src="t.datos.logo" alt="" /> {{ t.etiqueta }}

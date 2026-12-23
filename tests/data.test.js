@@ -5,6 +5,7 @@ import { conocimientos } from '@/data/conocimientos'
 import { historia } from '@/data/historia'
 import { proyectos, proyectosIntro, avisoConfidencial } from '@/data/proyectos'
 import { intereses } from '@/data/intereses'
+import { claude } from '@/data/claude'
 import { footer } from '@/data/footer'
 
 const esUrl = (u) => /^(https:\/\/|mailto:)/.test(u)
@@ -37,6 +38,14 @@ describe('contenido', () => {
   it('12 conocimientos con logo', () => {
     expect(conocimientos).toHaveLength(12)
     conocimientos.forEach((c) => expect(c.logo).toBeTruthy())
+  })
+
+  it('Claude con skills, artefactos y proyectos', () => {
+    expect(claude.capacidades.map((c) => c.nombre)).toEqual(['Skills', 'Artefactos', 'Proyectos'])
+    claude.capacidades.forEach((c) => {
+      expect(c.icono).toMatch(/^M/)
+      expect(c.descripcion).toBeTruthy()
+    })
   })
 
   it('7 hitos con imagen y descripción', () => {
